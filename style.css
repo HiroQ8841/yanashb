@@ -30,4 +30,7 @@ header{height:38px;font-size:9px}.stage{display:flex;flex-direction:column;align
 .art{flex:1;height:auto}.art canvas{position:absolute;inset:0}.art{position:relative}
 article{flex:none;max-width:none;padding-bottom:14px}h1{font-size:clamp(27px,8vw,39px);margin:5px 0 8px}.brand{font-size:10px}.tags{font-size:8px}
 p{font-size:12px;line-height:1.52;margin:10px 0}.wish{font-size:11px}nav{padding:0}}
+@media(max-width:700px) and (max-height:700px){
+  .console.done #logs{opacity:0!important}
+}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}

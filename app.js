@@ -1,6 +1,12 @@
 const el = id => document.getElementById(id);
 const engine = new Bouquet(document.querySelector('canvas'));
 const article = document.querySelector('article'), art = document.querySelector('.art');
+const terminal = document.querySelector('.console');
+
+function dimLogs() {
+  terminal.classList.add('done');
+  el('logs').style.opacity = '.45';
+}
 let timers = [], current;
 function later(fn,ms){timers.push(setTimeout(fn,ms));}
 function select(id, transition=false){
@@ -18,12 +24,13 @@ function select(id, transition=false){
     el('description').textContent=scent.description;
     const command='> ./flowers.sh --scent='+n;
     const logs=['[ok] loading '+scent.name.toLowerCase().replaceAll(' ','_')+'.cfg','[ok] palette: '+scent.case.toLowerCase()+'_metallic','[ok] blooming bouquet...'];
+    terminal.classList.remove('done');
     el('command').textContent='';el('logs').textContent='';el('logs').style.opacity='1';
     art.style.opacity='1';engine.start(scent);
-    if(reduced){el('command').textContent=command;el('logs').textContent=logs.join('\n');el('logs').style.opacity='.45';article.classList.add('visible');return;}
+    if(reduced){el('command').textContent=command;el('logs').textContent=logs.join('\n');dimLogs();article.classList.add('visible');return;}
     for(let k=1;k<=command.length;k++)later(()=>el('command').textContent=command.slice(0,k),k*30);
     logs.forEach((_,i)=>later(()=>el('logs').textContent=logs.slice(0,i+1).join('\n'),850+210*i));
-    later(()=>el('logs').style.opacity='.45',1450);later(()=>article.classList.add('visible'),3980);
+    later(dimLogs,1450);later(()=>article.classList.add('visible'),3980);
   };
   if(transition&&!reduced)later(begin,300);else begin();
 }
